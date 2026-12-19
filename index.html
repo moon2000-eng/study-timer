@@ -1,239 +1,67 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>مؤقت المذاكرة</title>
-<meta name="claude:search" content="مؤقت بومودورو لجلسات المذاكرة بالعربية. يعرض عدّاداً دائرياً للتركيز والاستراحة القصيرة والطويلة، مع إعدادات للمدة وإحصائيات اليوم والأسبوع. تصميم هادئ بألوان أخضر وذهبي، يشبه تطبيقات Pomodoro." />
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-<style>
-:root{--bg:#f7f9f8;--card:#fff;--text:#22302f;--muted:#5e6e6c;--line:#d6e0dc;--ink:#1f3b3d;--sage:#6f9a8d;--gold:#b8913e;--mist:#eaf1ee}
-:root:not([data-theme="light"]){}
-@media (prefers-color-scheme:dark){:root{--bg:#142426;--card:#1c3234;--text:#e6efec;--muted:#9bb2ac;--line:#2f4b4e;--ink:#e6efec;--mist:#243e41;color-scheme:dark}}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.7;color:var(--text);background:var(--bg);
-  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-button,input{font:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{width:min(460px,100% - 1.5rem);margin:0 auto;padding:1.2rem 0 2rem}
-h1{font-size:1.5rem;margin:0 0 1rem;text-align:center;color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.2rem;margin-bottom:1rem}
-.tabs{display:flex;gap:.4rem;background:var(--mist);padding:.3rem;border-radius:999px}
-.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:.4rem .2rem;color:var(--muted);font-size:.95rem;font-weight:500}
-.tabs button.on{background:var(--ink);color:var(--bg);font-weight:700}
-.ring{position:relative;width:min(280px,80vw);aspect-ratio:1;margin:1.4rem auto}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:10}
-.ring .bg{stroke:var(--mist)}
-.ring .fg{stroke:var(--sage);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
-.ring.focus .fg{stroke:var(--gold)}
-.time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.time b{font-size:3.4rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr;line-height:1.1}
-.time span{color:var(--muted)}
-.dots{display:flex;justify-content:center;gap:.5rem;margin-bottom:1rem}
-.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--gold)}
-.task{width:100%;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);margin-bottom:1rem;text-align:center}
-.ctrl{display:flex;gap:.6rem}
-.ctrl button{flex:1;border:0;border-radius:999px;padding:.8rem;font-weight:700}
-.main{background:var(--ink);color:var(--bg);flex:2!important;font-size:1.1rem}
-.sec{background:var(--mist);color:var(--ink)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.5rem 0}
-.row input{width:80px;padding:.4rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);text-align:center}
-.link{background:none;border:0;color:var(--sage);font-weight:700;padding:0}
-.stats{display:flex;gap:.8rem;margin-bottom:1rem}
-.stats div{flex:1;background:var(--mist);border-radius:14px;padding:.6rem;text-align:center}
-.stats b{display:block;font-size:1.6rem;color:var(--ink);line-height:1.2}
-.stats span{font-size:.85rem;color:var(--muted)}
-.week{display:flex;align-items:flex-end;gap:.4rem;height:90px}
-.week div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--muted)}
-.week i{display:block;width:100%;max-width:26px;background:var(--sage);border-radius:6px 6px 0 0;min-height:3px}
-h2{font-size:1.05rem;margin:0 0 .6rem;color:var(--ink)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام إدارة المدرسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div id="root"></div>
-<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
-<script>
-const html = htm.bind(React.createElement);
-const { useState, useEffect, useRef } = React;
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">مدرسة</div>
+      <h1>نظام إدارة المدرسة</h1>
+      <p>سجّل دخولك للوصول إلى لوحة الإدارة</p>
+      <form id="loginForm">
+        <label>البريد الإلكتروني
+          <input id="loginEmail" type="email" required autocomplete="email" placeholder="name@school.edu">
+        </label>
+        <label>كلمة المرور
+          <input id="loginPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <button class="btn primary wide" type="submit">تسجيل الدخول</button>
+      </form>
+    </div>
+  </div>
 
-const KEY = "studytimer:v1";
-const LABELS = { focus: "تركيز", short: "استراحة قصيرة", long: "استراحة طويلة" };
-const DAYS = ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
-const R = 90, C = 2 * Math.PI * R;
-
-// قراءة البيانات المحفوظة من localStorage (إعدادات + إحصائيات + المهمة)
-function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
-}
-
-// تحويل الثواني إلى شكل 25:00
-function fmt(s) {
-  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-}
-
-// مفتاح اليوم بالتوقيت المحلي، مثل 2026-12-11
-function dayKey(d = new Date()) {
-  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
-}
-
-// صوت تنبيه قصير عند انتهاء الجلسة
-function beep() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [0, 0.25, 0.5].forEach((t) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
-      g.gain.setValueAtTime(0.2, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.2);
-      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.2);
-    });
-  } catch (e) {}
-}
-
-// الحلقة الدائرية: تعرض الوقت المتبقي ونسبة التقدم
-function Ring({ left, total, mode }) {
-  const offset = C * (1 - left / total);
-  return html`
-    <div className=${"ring " + mode}>
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <circle className="bg" cx="100" cy="100" r=${R} />
-        <circle className="fg" cx="100" cy="100" r=${R} strokeDasharray=${C} strokeDashoffset=${offset} />
-      </svg>
-      <div className="time"><b>${fmt(left)}</b><span>${LABELS[mode]}</span></div>
-    </div>`;
-}
-
-// تبويبات الأوضاع: تركيز / استراحة قصيرة / استراحة طويلة
-function Tabs({ mode, onChange }) {
-  return html`
-    <div className="tabs" role="tablist">
-      ${Object.keys(LABELS).map((m) => html`
-        <button key=${m} role="tab" aria-selected=${mode === m} className=${mode === m ? "on" : ""}
-          onClick=${() => onChange(m)}>${LABELS[m]}</button>`)}
-    </div>`;
-}
-
-// الإحصائيات: جلسات ودقائق اليوم + رسم بسيط لآخر 7 أيام
-function Stats({ stats }) {
-  const t = stats[dayKey()] || { sessions: 0, minutes: 0 };
-  const week = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i);
-    week.push({ name: DAYS[d.getDay()], min: (stats[dayKey(d)] || {}).minutes || 0 });
-  }
-  const max = Math.max(60, ...week.map((w) => w.min));
-  return html`
-    <div className="card">
-      <h2>إحصائياتي</h2>
-      <div className="stats">
-        <div><b>${t.sessions}</b><span>جلسات اليوم</span></div>
-        <div><b>${t.minutes}</b><span>دقيقة تركيز</span></div>
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark small">مدرسة</div>
+        <strong>بوابة المدرسة</strong>
       </div>
-      <div className="week">
-        ${week.map((w, i) => html`
-          <div key=${i} title=${w.min + " دقيقة"}>
-            <i style=${{ height: (w.min / max) * 100 + "%" }}></i>${w.name}
-          </div>`)}
+      <nav id="nav" class="nav"></nav>
+      <div class="sidebar-user">
+        <div id="userAvatar" class="avatar">م</div>
+        <div class="user-meta"><strong id="userName">المستخدم</strong><span id="userRole">-</span></div>
+        <button id="logoutBtn" class="icon-btn" title="تسجيل الخروج">↪</button>
       </div>
-    </div>`;
-}
-
-// المكون الرئيسي: منطق المؤقت (بدء، إيقاف، تخطي، إعادة، تبديل الأوضاع)
-function App() {
-  const saved = useRef(load()).current;
-  const [settings, setSettings] = useState(saved.settings || { focus: 25, short: 5, long: 15 });
-  const [mode, setMode] = useState("focus");
-  const [left, setLeft] = useState((saved.settings || { focus: 25 }).focus * 60);
-  const [running, setRunning] = useState(false);
-  const [cycle, setCycle] = useState(0);
-  const [stats, setStats] = useState(saved.stats || {});
-  const [task, setTask] = useState(saved.task || "");
-  const [openSet, setOpenSet] = useState(false);
-  const endAt = useRef(0);
-  const finishRef = useRef();
-
-  // الانتقال إلى وضع جديد وتجهيز وقته
-  const switchMode = (m, s = settings) => { setMode(m); setLeft(s[m] * 60); setRunning(false); };
-
-  // انتهاء الجلسة: تنبيه + تسجيل الإحصائية + الانتقال للوضع التالي
-  const finish = () => {
-    beep();
-    if (mode === "focus") {
-      const k = dayKey(), cur = stats[k] || { sessions: 0, minutes: 0 };
-      setStats({ ...stats, [k]: { sessions: cur.sessions + 1, minutes: cur.minutes + settings.focus } });
-      const n = cycle + 1; setCycle(n);
-      switchMode(n % 4 === 0 ? "long" : "short");
-    } else switchMode("focus");
-  };
-  finishRef.current = finish;
-
-  // بدء المؤقت: نحفظ وقت النهاية حتى يبقى دقيقاً حتى لو انتقلت لتبويب آخر
-  const start = () => { endAt.current = Date.now() + left * 1000; setRunning(true); };
-
-  // العدّ التنازلي كل ربع ثانية بناءً على وقت النهاية
-  useEffect(() => {
-    if (!running) return;
-    const id = setInterval(() => {
-      const s = Math.max(0, Math.round((endAt.current - Date.now()) / 1000));
-      setLeft(s);
-      if (s === 0) finishRef.current();
-    }, 250);
-    return () => clearInterval(id);
-  }, [running]);
-
-  // حفظ الإعدادات والإحصائيات والمهمة
-  useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify({ settings, stats, task })); } catch (e) {}
-  }, [settings, stats, task]);
-
-  // إظهار الوقت المتبقي في عنوان التبويب
-  useEffect(() => { document.title = fmt(left) + " · " + LABELS[mode]; }, [left, mode]);
-
-  // تغيير مدة وضع معيّن من الإعدادات (من 1 إلى 180 دقيقة)
-  const setDur = (key, v) => {
-    const n = Math.min(180, Math.max(1, Number(v) || 1));
-    setSettings({ ...settings, [key]: n });
-    if (!running && key === mode) setLeft(n * 60);
-  };
-
-  return html`
-    <div className="wrap">
-      <h1>مؤقت المذاكرة</h1>
-      <div className="card">
-        <${Tabs} mode=${mode} onChange=${(m) => switchMode(m)} />
-        <${Ring} left=${left} total=${settings[mode] * 60} mode=${mode} />
-        <div className="dots" aria-label="جلسات الدورة">
-          ${[0, 1, 2, 3].map((i) => html`<i key=${i} className=${i < cycle % 4 ? "on" : ""}></i>`)}
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn mobile-only">☰</button>
+        <div>
+          <p id="todayDate"></p>
+          <h1 id="pageTitle">لوحة التحكم</h1>
         </div>
-        <input className="task" value=${task} onChange=${(e) => setTask(e.target.value)}
-          placeholder="على ماذا تعمل الآن؟ (اختياري)" aria-label="المهمة" />
-        <div className="ctrl">
-          <button className="sec" onClick=${() => { setLeft(settings[mode] * 60); setRunning(false); }}>إعادة</button>
-          <button className="main" onClick=${() => (running ? setRunning(false) : start())}>${running ? "إيقاف مؤقت" : "ابدأ"}</button>
-          <button className="sec" onClick=${() => switchMode(mode === "focus" ? "short" : "focus")}>تخطي</button>
-        </div>
-      </div>
+        <button id="notificationBtn" class="icon-btn notification">🔔<span id="notificationCount">0</span></button>
+      </header>
+      <main id="mainContent" class="content"></main>
+    </div>
+  </div>
 
-      <div className="card">
-        <div className="row"><h2 style=${{ margin: 0 }}>الإعدادات</h2>
-          <button className="link" onClick=${() => setOpenSet(!openSet)}>${openSet ? "إخفاء" : "تعديل المدد"}</button></div>
-        ${openSet && ["focus", "short", "long"].map((k) => html`
-          <label className="row" key=${k}>${LABELS[k]} (دقيقة)
-            <input type="number" min="1" max="180" value=${settings[k]} onChange=${(e) => setDur(k, e.target.value)} />
-          </label>`)}
-      </div>
-
-      <${Stats} stats=${stats} />
-    </div>`;
-}
-
-ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
-</script>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-btn">×</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
